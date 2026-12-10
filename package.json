@@ -1,10 +1,14 @@
-{
+﻿{
   "name": "cy-app",
   "version": "1.0.0",
   "description": "Exercicio Page Objects e App Actions",
   "main": "index.js",
   "scripts": {
-    "test": "npx cypress run"
+    "test": "npx cypress run",
+    "cy:open": "npx cypress open",
+    "cy:run": "npx cypress run",
+    "cy:run:cloud": "npx cypress run --record --key $CYPRESS_RECORD_KEY",
+    "cy:run:cloud:spec": "npx cypress run --record --key $CYPRESS_RECORD_KEY --spec"
   },
   "author": "andresosteness",
   "license": "ISC",
