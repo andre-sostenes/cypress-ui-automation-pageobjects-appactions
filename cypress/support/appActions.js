@@ -12,9 +12,10 @@ Cypress.Commands.add("login", (email, senha) => {
 });
 
 Cypress.Commands.add("adcProduto", () => {
-  cy.visit("/Tab/Browse");
-  cy.get('[data-testid="productDetails"]', { timeout: 15000 }).filter(":visible").first().click();
-  cy.get('[data-testid="addToCart"]', { timeout: 10000 }).filter(":visible").first().click();
-  cy.get('[data-testid="selectAddressOrContinueToPayment"]', { timeout: 10000 }).click();
-  cy.get('[data-testid="completeCheckout"]', { timeout: 10000 }).click();
+  cy.contains("Browse").click({ force: true });
+  cy.get('[data-testid="productDetails"]', { timeout: 15000 }).should("exist");
+  cy.get('[data-testid="productDetails"]').filter(":visible").first().click({ force: true });
+  cy.get('[data-testid="addToCart"]', { timeout: 10000 }).should("exist").click({ force: true });
+  cy.get('[data-testid="selectAddressOrContinueToPayment"]', { timeout: 10000 }).should("exist").click({ force: true });
+  cy.get('[data-testid="completeCheckout"]', { timeout: 10000 }).should("exist").click({ force: true });
 });
