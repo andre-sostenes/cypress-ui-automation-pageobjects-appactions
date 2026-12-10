@@ -1,4 +1,4 @@
-﻿name: Cypress UI - Cloud
+name: Cypress UI - Cloud
 
 on:
   push:
